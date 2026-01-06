@@ -1,6 +1,8 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router";
+import { BrowserRouter as Router, Routes, Route, useNavigate } from "react-router";
 import { AuthProvider } from "./context/AuthContext";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
+import CreateIssueModal from "./main pages/Request Creation/CreateIssueModal";
+import { useState, useEffect } from 'react';
 import Ecommerce from "./pages/Dashboard/Ecommerce";
 import Stocks from "./pages/Dashboard/Stocks";
 import Crm from "./pages/Dashboard/Crm";
@@ -85,6 +87,21 @@ import VendorAgreementDetails from "./main pages/Vendor Management/VendorAgreeme
 import RenewalVendor from "./main pages/Vendor Management/VendorRenewal/Renewal_vendor";
 
 export default function App() {
+  const [isCreateIssueModalOpen, setIsCreateIssueModalOpen] = useState(false);
+  
+  // Listen for the custom event to open the modal
+  useEffect(() => {
+    const handleOpenCreateIssueModal = () => {
+      setIsCreateIssueModalOpen(true);
+    };
+    
+    window.addEventListener('openCreateIssueModal', handleOpenCreateIssueModal);
+    
+    return () => {
+      window.removeEventListener('openCreateIssueModal', handleOpenCreateIssueModal);
+    };
+  }, []);
+  
   return (
     <>
       <AuthProvider>
@@ -206,6 +223,10 @@ export default function App() {
           <Route path="/five-zero-three" element={<FiveZeroThree />} />
           <Route path="/coming-soon" element={<ComingSoon />} />
         </Routes>
+        <CreateIssueModal 
+          isOpen={isCreateIssueModalOpen} 
+          onClose={() => setIsCreateIssueModalOpen(false)} 
+        />
       </Router>
       </AuthProvider>
     </>

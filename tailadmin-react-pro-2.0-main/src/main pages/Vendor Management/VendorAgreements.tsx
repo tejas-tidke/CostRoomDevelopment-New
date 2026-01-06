@@ -800,11 +800,27 @@ const VendorAgreements: React.FC = () => {
               </h1>
               <Button
                 variant="primary"
+                size="md"
+                className="flex items-center gap-2"
                 onClick={() => setShowAddModal(true)}
-                className="inline-flex items-center px-4 py-2 text-sm font-medium border border-transparent rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                startIcon={
+                  <svg
+                    className="h-4 w-4"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                }
               >
-                + Add Agreement
+                Add Agreement
               </Button>
+
             </div>
 
             <div className="flex items-center gap-3" />
@@ -1086,7 +1102,13 @@ const VendorAgreements: React.FC = () => {
             onClose={() => {
               resetForm();
               setShowAddModal(false);
-            }}>
+            }}
+            className="max-w-[584px] p-5 lg:p-10">
+            <div className="mb-6">
+              <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
+                Add Agreement
+              </h3>
+            </div>
             {/* Add Agreement Form */}
             <div className="px-6 py-6 sm:px-8 sm:py-8">
             <>
@@ -1410,18 +1432,20 @@ const VendorAgreements: React.FC = () => {
                           <Button
                             variant="primary"
                             disabled={isSubmitting}
-                          >
-                            {isSubmitting ? (
-                              <>
-                                <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            startIcon={
+                              isSubmitting ? (
+                                <svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
-                                Adding...
-                              </>
-                            ) : (
-                              "Add Agreement"
-                            )}
+                              ) : (
+                                <svg className="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                  <path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" />
+                                </svg>
+                              )
+                            }
+                          >
+                            {isSubmitting ? "Adding..." : "Add Agreement"}
                           </Button>
                         </div>
                       </form>
